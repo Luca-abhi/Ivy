@@ -6,6 +6,20 @@ typedef unsigned long long U64 ;        // defining a structure of 64 bit intege
 #define NAME "Vice 1.0"         // defining the name as VICE 1.0
 #define BRD_SQ_NUM 120       // BOard Squared Numbers
 
+
+
+#define MAXGAMEMOVES 2048         // for history
+
+
+
+
+
+
+
+
+
+
+
 enum {EMPTY,wP,wN,wB,wR,wQ,wK,bP,bN,bB,bQ,bK} ;        // empty means means 0 ,w prefix means white ,b prefix means black ,P pawn,N knight,B bishop,R rook,Q queen ,K king,Q QQeen
 enum {FILE_A,FILE_B,FILE_C,FILE_D,FILE_E,FILE_F,fILE_G,FILE_H,FILE_NONE} ;        // for file
 enum {RANK_1,RANK_2,RANK_3,RANK_4,RANK_5,RANK_6,RANK_7,RANK_8,RANK_NONE} ;        // for rank
@@ -27,5 +41,73 @@ enum {
 };
 
 enum {FALSE,TRUE} ;
+
+enum { WKCA=1,WQCA=2,BKCA=4,BQCA=8} ;
+
+typedef struct {
+    int move ;
+    int castlePerm ;
+    int enPas ;
+    int fiftyMove ;
+    U64 posKey ;
+    
+} S_UNDO ;        // history                                                                                      
+
+
+
+
+
+
+typedef struct{
+    int pieces[BRD_SQ_NUM] ;        // number of squares in a boards
+
+    U64 pawns[3] ;        // number of pawns colour
+    int KingSq[2] ;        // king squares
+
+
+    int side ;
+    int fiftyMove ;
+    int enPas ;        // en passant
+
+
+
+
+    int ply ;        // play
+    int hisPly ;        // history of play
+
+    int castlePerm ;        // castle permission represented by 4 bits if allowed 1 else 0 ....
+
+
+
+    U64 posKey ;
+
+    int pceNum[13] ;        // pieces except pawns
+    int bigPce[3] ;        // big pieces
+    int majPcs[3] ;        // queen and rook
+    int minPce[3] ;        // bishop and knight
+    
+
+
+                
+    S_UNDO history[MAXGAMEMOVES] ;
+
+
+
+} S_BOARD ;        // structure of the board
+
+
+// GLOBALS
+extern int Sq120ToSq64[BRD_SQ_NUM] ;        // extern means external kindof public 
+extern int Sq64ToSq120[64] ;
+
+//MACROS
+#define FR2SQ(f,r) ( (21+ (f) ) + ( (r) * 10))       // file and rank to square
+
+//FUNCTIONS 
+extern void AllInit() ;
+extern void InitSq120To64() ;
+
+
+
 
 #endif         // endif
